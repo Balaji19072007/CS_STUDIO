@@ -1,0 +1,43 @@
+# ─── Compiled binaries ───────────────────────────────────────────────────────
+*.exe
+*.dll
+*.so
+*.out
+
+# ─── Log files ───────────────────────────────────────────────────────────────
+*.log
+logs/
+
+# ─── Large dump / temporary data files ───────────────────────────────────────
+sig_b64.txt
+audit_output.txt
+audit_report_gen.txt
+initial_html.txt
+www_html.txt
+verify_output.txt
+debug_test.js
+
+# ─── Temporary directories ────────────────────────────────────────────────────
+tmp/
+temp/
+temp_exec/
+
+# ─── Node modules ─────────────────────────────────────────────────────────────
+node_modules/
+
+# ─── Environment secrets ──────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ─── Build output ─────────────────────────────────────────────────────────────
+dist/
+build/
+
+# ─── OS files ─────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ─── Editor ───────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
