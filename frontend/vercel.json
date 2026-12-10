@@ -28,7 +28,7 @@
   ],
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/((?!credentials/).*)",
       "destination": "/index.html"
     }
   ]
