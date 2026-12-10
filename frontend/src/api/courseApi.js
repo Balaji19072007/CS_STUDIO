@@ -20,6 +20,13 @@ const getJavaModule = (() => {
 const isCProgrammingCourse = (courseId) => courseId === 'c-programming' || courseId === 'c-lang' || courseId === 'C';
 const isJavaProgrammingCourse = (courseId) => courseId === 'java-programming' || courseId === 'Java';
 
+export const pythonCourseFallback = {
+  id: 'python-programming',
+  title: 'Python Programming',
+  description: 'Learn Python basics, work with files, and build small programs using loops and functions.',
+  difficulty: 'Beginner',
+};
+
 const getJavaCourseFallback = (courseId) => ({
   id: courseId,
   title: 'Java Programming',
@@ -62,6 +69,7 @@ export const getCourse = async (courseId) => {
     if (isJavaProgrammingCourse(courseId)) {
       return getJavaCourseFallback(courseId);
     }
+    if (courseId === pythonCourseFallback.id) return pythonCourseFallback;
     throw error;
   }
 };

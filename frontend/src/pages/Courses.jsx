@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import * as feather from '../util/featherIcons';
-import { getAllCourses } from '../api/courseApi';
+import { getAllCourses, pythonCourseFallback } from '../api/courseApi';
 import SEO from '../components/common/SEO';
 import { SkeletonDashboard } from '../components/common/SkeletonLoader';
 
@@ -12,10 +12,9 @@ const Courses = () => {
     useEffect(() => {
         const fetchCourses = async () => {
             try {
-                // Ensure C and Java are listed by default if database is empty/unavailable
                 let fetchedCourses = [];
                 try {
-                    fetchedCourses = await getAllCourses();
+                    fetchedCourses = [...await getAllCourses()];
                 } catch (e) {
                     console.warn("Failed to fetch courses from DB, using fallbacks.", e);
                 }
@@ -26,6 +25,9 @@ const Courses = () => {
                 
                 if (!hasC) fetchedCourses.push({ id: 'c-lang', title: 'C Programming', description: 'Master C programming from basics to advanced concepts.', difficulty: 'Beginner to Advanced' });
                 if (!hasJava) fetchedCourses.push({ id: 'java-programming', title: 'Java Programming', description: 'Master Java programming from basics to advanced concepts.', difficulty: 'Beginner to Advanced' });
+                if (!fetchedCourses.some(course => course.id === pythonCourseFallback.id)) {
+                    fetchedCourses.push(pythonCourseFallback);
+                }
 
                 setCourses(fetchedCourses);
             } catch (error) {
